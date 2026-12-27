@@ -35,7 +35,10 @@
     "pin": "Pin",
     "unpin": "Unpin",
     "pinSidebar": "Pin sidebar",
-    "unpinSidebar": "Unpin sidebar"
+    "unpinSidebar": "Unpin sidebar",
+    "close": "Close",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
   },
   "home": {
     "hero": {
@@ -85,9 +88,6 @@
       "subtitle": "The technologies and programming languages I am proficient in",
       "viewAll": "View all skills"
     },
-    "reels": {
-      "viewAll": "View all Reels"
-    },
     "certificates": {
       "viewAll": "View education",
       "degree": {
@@ -133,16 +133,21 @@
         "title": "SmartHRM & WIO",
         "desc": "Self-directed ASP.NET Core HR platform and a Next.js / NestJS wedding invitation SaaS."
       }
+    },
+    "tabs": {
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "achievements": "Highlights"
     }
   },
   "profile": {
     "jobTitle": "Full-Stack Developer",
     "bio": "Full-Stack Developer with 1.5 years of production experience at APETECH Solutions, building enterprise web and SaaS systems for F&B retail and sports management with React, Angular, NestJS, and PostgreSQL. Also building ASP.NET Core systems as self-directed projects.",
     "yearsExp": "years exp",
-    "githubProjects": "projects in GitHub",
-    "visitors": "visitors",
-    "githubViewers": "github viewers",
-    "years": "years"
+    "githubProjects": "GitHub repos",
+    "yearsValue": "1.5",
+    "projects": "main projects"
   },
   "about": {
     "title": "About Me",
@@ -188,7 +193,8 @@
         "company": "Saigon University",
         "desc": "Sep. 2022 – Oct. 2026. GPA 7.5/10. Academic Excellence Scholarships for 2 semesters."
       }
-    }
+    },
+    "openToWork": "Open to work"
   },
   "experience": {
     "title": "Work Experience",
@@ -267,8 +273,8 @@
     "ctaDesc": "I'm always looking for new opportunities to bring my experience and passion to exciting projects."
   },
   "education": {
-    "title": "Education & Projects",
-    "subtitle": "My academic background and hands-on projects completed throughout my learning journey.",
+    "title": "Education",
+    "subtitle": "Academic background and studies at Saigon University.",
     "formal": "Formal Education",
     "degree": "Engineer's Degree in Software Engineering",
     "school": "Saigon University",
@@ -300,7 +306,7 @@
     },
     "philosophy": {
       "title": "Learning Philosophy",
-      "quote": "\"I believe the best way to learn is by building real things. Every project teaches me something new — and I never stop.\"",
+      "quote": "I believe the best way to learn is by building real things. Every project teaches me something new — and I never stop.",
       "build": "Build to Learn",
       "buildDesc": "Apply knowledge immediately through real projects rather than just theory.",
       "others": "Learn from Others",
@@ -373,16 +379,8 @@
     "title": "Projects",
     "subtitle": "Production systems at APETECH Solutions and self-directed projects: SmartHRM and WIO.",
     "featured": "Featured Projects",
-    "allProjects": "Explore all projects",
     "statsProjects": "Projects",
     "statsTech": "Technologies",
-    "statsCategories": "Categories",
-    "categories": {
-      "all": "All",
-      "fullstack": "Full-Stack",
-      "frontend": "Frontend",
-      "backend": "Backend"
-    },
     "cta": "Got a project idea?",
     "ctaDesc": "I'm always open to discussing new and exciting projects. Reach out so we can turn your idea into reality!",
     "githubRepos": "GitHub Repositories (Auto-Synced)",
@@ -415,38 +413,8 @@
         "name": "WIO — Wedding Invitation SaaS",
         "desc": "Self-directed, Mar. 2026 – Present. Next.js 14, NestJS, PostgreSQL, and WebSockets. Template customization, guest wishbooks, and VietQR gifts, preparing for production. NestJS WebSocket gateways for live RSVP and gift notifications. Next.js SSR and dynamic Open Graph for fast mobile loading and rich link previews."
       }
-    }
-  },
-  "reels": {
-    "title": "Dev Reels",
-    "subtitle": "Short moments about code, tech, and the process of building products.",
-    "play": "Watch",
-    "items": {
-      "nestjs": {
-        "title": "NestJS Module in 45 seconds",
-        "desc": "How to organize modules, controllers, and services cleanly."
-      },
-      "react": {
-        "title": "React Hook Pattern",
-        "desc": "Separate UI logic with maintainable custom hooks."
-      },
-      "tailwind": {
-        "title": "Tailwind Responsive",
-        "desc": "Mobile-first layouts without writing separate CSS."
-      },
-      "git": {
-        "title": "Daily Git Flow",
-        "desc": "Branch, commit, and PR workflow for small teams."
-      },
-      "angular": {
-        "title": "Angular Component",
-        "desc": "Binding, lifecycle, and RxJS basics in real projects."
-      },
-      "deploy": {
-        "title": "Full-Stack Deploy",
-        "desc": "From local build to production with basic CI/CD."
-      }
-    }
+    },
+    "notFound": "Project not found."
   },
   "contactPage": {
     "title": "Contact Me",
@@ -473,7 +441,9 @@
       "message": "Message *",
       "messagePlaceholder": "Describe your project...",
       "sending": "Sending...",
-      "send": "Send Message"
+      "send": "Send Message",
+      "projectSearch": "Search project types...",
+      "projectEmpty": "No results found"
     },
     "success": {
       "title": "Message Sent Successfully!",
@@ -499,38 +469,34 @@
       "sat": "Saturday",
       "sun": "Sunday",
       "off": "Off",
-      "status": "Available for opportunities"
+      "status": "Available for opportunities",
+      "flexible": "Flexible"
     },
     "locationSection": {
       "title": "Location",
       "desc": "Based in Ha Noi, Vietnam. Open to remote work for suitable projects.",
       "city": "Ha Noi",
-      "country": "Vietnam"
+      "country": "Vietnam",
+      "remote": "Remote",
+      "worldwide": "Worldwide"
+    },
+    "error": {
+      "title": "Your message was not sent",
+      "message": "Please try again, or send it directly by email.",
+      "openMail": "Open email app"
     }
   },
   "footer": {
     "rights": "All rights reserved.",
     "copy": "Copyright © 2026 Hoang Dinh Hoan."
   },
-  "search": {
-    "title": "Search",
-    "subtitle": "Find projects, skills, pages, and more",
-    "placeholder": "Search portfolio...",
-    "suggestions": "Suggested",
-    "quickLinks": "Quick links",
-    "noResults": "No results found",
-    "tryAnother": "Try a different keyword",
-    "types": {
-      "page": "Pages",
-      "project": "Projects",
-      "skill": "Skills",
-      "reel": "Reels",
-      "certificate": "Certificates",
-      "achievement": "Achievements"
-    }
-  },
-  "fullscreen": {
-    "enter": "Enter fullscreen",
-    "exit": "Exit fullscreen"
+  "periods": {
+    "apetech": "May 2025 – Oct. 2026",
+    "university": "Sep. 2022 – Oct. 2026",
+    "board": "Sep. 2023 – Sep. 2026",
+    "uniStart": "Sep. 2022",
+    "coreCourses": "2023",
+    "scholarship": "2 semesters",
+    "personal": "2026 – present"
   }
 }

@@ -68,9 +68,9 @@ function emptyContributions(): GitHubContributions {
 
 export async function fetchGitHubContributions(): Promise<GitHubContributions> {
   try {
-    const isProd = process.env.NODE_ENV === "production";
-    const basePath = isProd ? "/portfolio" : "";
-    const res = await fetch(`${basePath}/api/github-contributions`);
+    if (process.env.NEXT_PUBLIC_EXPORT === "true") return emptyContributions();
+
+    const res = await fetch(`/api/github-contributions`);
 
     if (!res.ok) {
       return emptyContributions();

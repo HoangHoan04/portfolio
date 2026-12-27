@@ -1,25 +1,12 @@
 "use client";
 
-import { Compass, Film, Heart, Home, Mail } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { isNavItemActive, navItems } from "@/constants/navigation";
 import { Z_INDEX } from "@/constants/profile";
 import { useTranslation } from "@/contexts/locale-context";
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  { id: "home", labelKey: "nav.home", icon: Home, href: "/" },
-  { id: "about", labelKey: "nav.about", icon: Compass, href: "/about" },
-  { id: "projects", labelKey: "nav.projects", icon: Film, href: "/projects" },
-  {
-    id: "experience",
-    labelKey: "nav.experience",
-    icon: Heart,
-    href: "/experience",
-  },
-  { id: "contact", labelKey: "nav.contact", icon: Mail, href: "/contact" },
-];
 
 function BottomNav() {
   const pathname = usePathname();
@@ -27,41 +14,37 @@ function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 flex h-16 w-full items-center justify-around border-t border-elevated-border/80 bg-background/90 px-2 backdrop-blur-xl md:hidden pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 border-t border-elevated-border/80 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       style={{ zIndex: Z_INDEX.bottomNav }}
     >
-      {navItems.map((item) => {
-        const isActive =
-          (item.href === "/" && pathname === "/") ||
-          (item.href !== "/" && pathname.startsWith(item.href));
-        const label = t(item.labelKey);
+      <div className="flex h-16 items-stretch px-1">
+        {navItems.map((item) => {
+          const isActive = isNavItemActive(item.href, pathname);
+          const label = t(item.labelKey);
 
-        return (
-          <Link
-            key={item.id}
-            href={item.href}
-            className={cn(
-              "relative flex flex-col items-center justify-center py-1 px-3 transition-all duration-200",
-              isActive
-                ? "text-primary-accent font-semibold scale-105"
-                : "text-secondary-text hover:text-foreground active:scale-95",
-            )}
-            aria-label={label}
-          >
-            <item.icon
-              className="size-5.5 transition-transform"
-              strokeWidth={isActive ? 2.5 : 1.75}
-            />
-            <span className="text-[10px] mt-1 tracking-tight leading-none font-medium truncate max-w-[58px]">
-              {label}
-            </span>
-
-            {isActive && (
-              <span className="absolute -bottom-1 size-1 rounded-full bg-primary-accent" />
-            )}
-          </Link>
-        );
-      })}
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              aria-label={label}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 transition-colors duration-200",
+                isActive
+                  ? "text-primary-accent"
+                  : "text-secondary-text active:text-foreground",
+              )}
+            >
+              <item.icon className="size-5.5" strokeWidth={isActive ? 2.5 : 1.75} />
+              {isActive && (
+                <span className="whitespace-nowrap text-[11px] font-semibold leading-none">
+                  {label}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

@@ -1,16 +1,23 @@
 "use client";
 
-import { Award, GraduationCap, Grid3X3, Sparkles } from "lucide-react";
+import {
+  Award,
+  GraduationCap,
+  Grid3X3,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 
+import { useTranslation } from "@/contexts/locale-context";
 import { cn } from "@/lib/utils";
 
-import { ContentTab } from "@/constants/enum";
+export type ContentTab = "projects" | "skills" | "education" | "achievements";
 
-const tabs = [
-  { label: ContentTab.PRODUCTS, icon: Grid3X3 },
-  { label: ContentTab.SKILLS, icon: Sparkles },
-  { label: ContentTab.CERTIFICATES, icon: GraduationCap },
-  { label: ContentTab.ACHIEVEMENTS, icon: Award },
+const tabs: { id: ContentTab; icon: LucideIcon }[] = [
+  { id: "projects", icon: Grid3X3 },
+  { id: "skills", icon: Sparkles },
+  { id: "education", icon: GraduationCap },
+  { id: "achievements", icon: Award },
 ];
 
 function ContentTabs({
@@ -20,26 +27,33 @@ function ContentTabs({
   activeTab: ContentTab;
   onTabChange: (tab: ContentTab) => void;
 }) {
+  const { t } = useTranslation();
+
   return (
-    <div className="flex border-t border-elevated-border bg-black/20">
-      {tabs.map((tab) => (
-        <button
-          key={tab.label}
-          onClick={() => onTabChange(tab.label)}
-          className={cn(
-            "relative flex flex-1 items-center justify-center gap-1.5 py-3 sm:py-4 text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer",
-            activeTab === tab.label
-              ? "text-foreground"
-              : "text-secondary-text hover:text-foreground/80",
-          )}
-        >
-          <tab.icon className="size-3.5 sm:size-4 shrink-0" />
-          <span className="inline truncate">{tab.label}</span>
-          {activeTab === tab.label && (
-            <span className="absolute -top-px left-0 right-0 h-0.5 bg-foreground" />
-          )}
-        </button>
-      ))}
+    <div className="flex border-t border-elevated-border">
+      {tabs.map((tab) => {
+        const isActive = activeTab === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onTabChange(tab.id)}
+            className={cn(
+              "relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 py-3 text-xs font-semibold transition-colors duration-200 sm:flex-row sm:gap-2 sm:py-4 sm:text-sm",
+              isActive
+                ? "text-foreground"
+                : "text-secondary-text hover:text-foreground",
+            )}
+          >
+            <tab.icon className="size-4 shrink-0" />
+            {t(`home.tabs.${tab.id}`)}
+            {isActive && (
+              <span className="absolute inset-x-0 -top-px h-0.5 bg-brand" />
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

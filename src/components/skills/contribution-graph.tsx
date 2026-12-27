@@ -208,7 +208,7 @@ function ContributionGraph({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-bold transition-all text-left lg:w-full",
                 selectedYear === "lastYear"
-                  ? "bg-linear-to-r from-yellow-400 via-red-500 to-purple-600 text-white"
+                  ? "bg-brand text-white"
                   : "bg-elevated text-secondary-text hover:bg-elevated-hover hover:text-foreground border border-elevated-border",
               )}
             >
@@ -221,7 +221,7 @@ function ContributionGraph({
                 className={cn(
                   "rounded-lg px-3 py-1.5 text-xs font-bold transition-all text-left lg:w-full",
                   selectedYear === y
-                    ? "bg-linear-to-r from-yellow-400 via-red-500 to-purple-600 text-white"
+                    ? "bg-brand text-white"
                     : "bg-elevated text-secondary-text hover:bg-elevated-hover hover:text-foreground border border-elevated-border",
                 )}
               >

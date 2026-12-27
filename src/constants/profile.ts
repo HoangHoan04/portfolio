@@ -12,10 +12,6 @@ export const profile: Profile = {
   email: "hoanghoan14204@gmail.com",
   linkedin: "https://www.linkedin.com/in/hoanghoan04/",
   instagram: "https://www.instagram.com/hoangdinhhoan",
-  project: 0,
-  visitors: 0,
-  githubViewers: 0,
-  experience: "1.5",
 };
 
 export const Z_INDEX = {

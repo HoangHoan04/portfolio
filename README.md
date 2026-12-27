@@ -3,7 +3,7 @@
   # ✨ Hoàng Đình Hoàn — Portfolio Website ✨
   
   <p align="center">
-    <strong>Giao diện Portfolio Hiện đại • Lấy cảm hứng từ Instagram, macOS & Cyberpunk UI • Tối ưu hóa Hiệu năng</strong>
+    <strong>Giao diện Portfolio Hiện đại • Lấy cảm hứng từ Instagram • Tối ưu hóa Hiệu năng</strong>
   </p>
 
   <p align="center">
@@ -35,7 +35,7 @@
 
 Trang Portfolio cá nhân của **Hoàng Đình Hoàn** — **Full-Stack Developer** với 1,5 năm kinh nghiệm production tại **APETECH Solutions** (bán lẻ F&B, quản lý thể thao, PMS SaaS). 
 
-Website được thiết kế mang phong cách kết hợp giữa **Instagram Feed, macOS Dock & Cyberpunk Terminal**, tập trung vào trải nghiệm mượt mà, hiệu ứng chuyển động tinh tế và tối ưu hóa hiển thị trên mọi thiết bị (Responsive Mobile & Desktop).
+Website được thiết kế mang phong cách **Instagram Feed**, mở link là vào thẳng trang giới thiệu, tập trung vào trải nghiệm mượt mà, hiệu ứng chuyển động tinh tế và tối ưu hóa hiển thị trên mọi thiết bị (Responsive Mobile & Desktop).
 
 ---
 
@@ -43,7 +43,6 @@ Website được thiết kế mang phong cách kết hợp giữa **Instagram Fe
 
 | Tính Năng | Mô Tả Chi Tiết |
 | :--- | :--- |
-| 🖥️ **Màn hình Khởi động Cyberpunk** | Hiệu ứng Terminal Boot BIOS Sequence ấn tượng khi vừa truy cập trang, ghi nhớ trạng thái theo phiên duyệt (`sessionStorage`). |
 | 📱 **Bố cục Instagram Feed & Story** | Story Highlights công nghệ (React, ASP.NET Core, NestJS, TypeScript,...), Grid bài viết dự án với popup modal chi tiết. |
 | 🌐 **Đa Ngôn Ngữ (i18n Song Ngữ)** | Chuyển đổi linh hoạt và tức thì giữa **Tiếng Việt 🇻🇳** và **English 🇬🇧** không cần tải lại trang. |
 | 🌗 **Chế độ Sáng / Tối (Dark & Light Mode)** | Theme engine đồng bộ cùng màu sắc gradient Instagram rực rỡ và hiệu ứng kính mờ Glassmorphism. |
@@ -88,9 +87,8 @@ portfolio/
 │   │   ├── about/                # Trang Giới thiệu & Thông tin cá nhân
 │   │   ├── api/                  # Server Route Handlers (Local Dev & Server)
 │   │   │   ├── contact/          # API nhận & lưu trữ tin nhắn liên hệ
-│   │   │   ├── github-repos/     # API lấy danh sách repo GitHub
-│   │   │   ├── github-views/     # API thống kê lượt xem GitHub
-│   │   │   └── visitors/         # API đếm lượt khách ghé thăm
+│   │   │   ├── github-contributions/ # API biểu đồ đóng góp GitHub
+│   │   │   └── github-repos/     # API lấy danh sách repo GitHub
 │   │   ├── contact/              # Trang Form liên hệ đa kênh & Telegram
 │   │   ├── education/            # Trang Học vấn & Các môn học chuyên sâu
 │   │   ├── experience/           # Trang Kinh nghiệm làm việc thực tế
@@ -108,6 +106,7 @@ portfolio/
 │   │   └── ui/                   # Button, Badge, ThemeToggle, LanguageToggle
 │   ├── constants/                # Dữ liệu tĩnh, Icon map, Enum, Profile data
 │   ├── contexts/                 # LocaleContext (Quản lý đa ngôn ngữ vi/en)
+│   ├── hooks/                    # useTheme, useReducedMotion
 │   ├── lib/                      # Hàm tiện ích utils, Telegram notification
 │   ├── locales/                  # File JSON bản dịch: vi.json & en.json
 │   └── types/                    # TypeScript interfaces & type definitions

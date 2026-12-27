@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { LayoutShell } from "@/components/layout/layout-shell";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LocaleProvider } from "@/contexts/locale-context";
+import { themeScript } from "@/lib/theme-script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const sans = Be_Vietnam_Pro({
+  variable: "--font-app-sans",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const mono = JetBrains_Mono({
+  variable: "--font-app-mono",
+  subsets: ["latin", "vietnamese"],
 });
 
 export const metadata: Metadata = {
@@ -39,17 +40,18 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="vi"
+      className={`dark ${sans.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-black text-white">
-        <ThemeProvider>
-          <LocaleProvider>
-            <LayoutShell>{children}</LayoutShell>
-            <BottomNav />
-          </LocaleProvider>
-        </ThemeProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full">
+        <LocaleProvider>
+          <LayoutShell>{children}</LayoutShell>
+          <BottomNav />
+        </LocaleProvider>
       </body>
       <GoogleAnalytics gaId="G-N3E233G39G" />
     </html>

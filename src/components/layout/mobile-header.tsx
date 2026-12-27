@@ -15,7 +15,7 @@ export function MobileHeader() {
             <FolderCode className="size-4 text-foreground" />
           </div>
         </div>
-        <span className="text-base font-bold tracking-tight bg-linear-to-r from-yellow-400 via-red-500 to-purple-600 bg-clip-text text-transparent">
+        <span className="text-base font-bold tracking-tight bg-brand bg-clip-text text-transparent">
           Hoang Hoan
         </span>
       </Link>

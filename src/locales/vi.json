@@ -35,7 +35,10 @@
     "pin": "Ghim",
     "unpin": "Bỏ Ghim",
     "pinSidebar": "Ghim thanh bên",
-    "unpinSidebar": "Bỏ ghim thanh bên"
+    "unpinSidebar": "Bỏ ghim thanh bên",
+    "close": "Đóng",
+    "themeLight": "Chuyển giao diện sáng",
+    "themeDark": "Chuyển giao diện tối"
   },
   "home": {
     "hero": {
@@ -85,9 +88,6 @@
       "subtitle": "Các công nghệ và ngôn ngữ lập trình tôi thành thạo",
       "viewAll": "Xem tất cả kỹ năng"
     },
-    "reels": {
-      "viewAll": "Xem tất cả Reels"
-    },
     "certificates": {
       "viewAll": "Xem học vấn",
       "degree": {
@@ -133,16 +133,21 @@
         "title": "SmartHRM & WIO",
         "desc": "Nền tảng nhân sự ASP.NET Core tự thực hiện và SaaS thiệp cưới Next.js / NestJS."
       }
+    },
+    "tabs": {
+      "projects": "Dự án",
+      "skills": "Kỹ năng",
+      "education": "Học vấn",
+      "achievements": "Thành tựu"
     }
   },
   "profile": {
     "jobTitle": "Full-Stack Developer",
     "bio": "Full-Stack Developer với 1,5 năm kinh nghiệm production tại APETECH Solutions, xây dựng hệ thống web doanh nghiệp và SaaS cho bán lẻ F&B và quản lý thể thao bằng React, Angular, NestJS và PostgreSQL. Đồng thời tự xây dựng các hệ thống ASP.NET Core.",
     "yearsExp": "năm kinh nghiệm",
-    "githubProjects": "dự án trên GitHub",
-    "visitors": "lượt ghé thăm",
-    "githubViewers": "lượt xem github",
-    "years": "năm"
+    "githubProjects": "repo GitHub",
+    "yearsValue": "1,5",
+    "projects": "dự án chính"
   },
   "about": {
     "title": "Giới Thiệu",
@@ -188,7 +193,8 @@
         "company": "Đại học Sài Gòn",
         "desc": "09/2022 – 10/2026. GPA 7,5/10. Học bổng Khuyến khích học tập trong 2 học kỳ."
       }
-    }
+    },
+    "openToWork": "Sẵn sàng nhận việc"
   },
   "experience": {
     "title": "Kinh Nghiệm Làm Việc",
@@ -267,8 +273,8 @@
     "ctaDesc": "Tôi luôn tìm kiếm những cơ hội mới để áp dụng kinh nghiệm và kỹ năng của mình vào những dự án thú vị."
   },
   "education": {
-    "title": "Học Vấn & Dự Án",
-    "subtitle": "Nền tảng học vấn và các dự án thực tế đã thực hiện trong suốt hành trình học tập.",
+    "title": "Học Vấn",
+    "subtitle": "Nền tảng học vấn và quá trình học tập tại Đại học Sài Gòn.",
     "formal": "Giáo Dục Chính Quy",
     "degree": "Bằng Kỹ sư Kỹ thuật phần mềm",
     "school": "Đại học Sài Gòn",
@@ -300,7 +306,7 @@
     },
     "philosophy": {
       "title": "Triết Lý Học Tập",
-      "quote": "\"Tôi tin rằng cách tốt nhất để học là xây dựng những sản phẩm thực tế. Mỗi dự án dạy cho tôi một điều gì đó mới mẻ — và tôi không bao giờ dừng lại.\"",
+      "quote": "Tôi tin rằng cách tốt nhất để học là xây dựng những sản phẩm thực tế. Mỗi dự án dạy cho tôi một điều gì đó mới mẻ — và tôi không bao giờ dừng lại.",
       "build": "Học Qua Thực Hành",
       "buildDesc": "Áp dụng kiến thức ngay lập tức thông qua các dự án thực tế thay vì chỉ nắm lý thuyết.",
       "others": "Học Hỏi Từ Đồng Nghiệp",
@@ -373,16 +379,8 @@
     "title": "Dự Án Đã Thực Hiện",
     "subtitle": "Hệ thống production tại APETECH Solutions và các dự án tự thực hiện: SmartHRM và WIO.",
     "featured": "Dự Án Nổi Bật",
-    "allProjects": "Khám phá kho dự án",
     "statsProjects": "Dự án",
     "statsTech": "Công nghệ",
-    "statsCategories": "Danh mục",
-    "categories": {
-      "all": "Tất Cả",
-      "fullstack": "Full-Stack",
-      "frontend": "Frontend",
-      "backend": "Backend"
-    },
     "cta": "Bạn có ý tưởng dự án?",
     "ctaDesc": "Tôi luôn sẵn sàng thảo luận về những dự án mới và thú vị. Hãy liên hệ để chúng ta cùng biến ý tưởng của bạn thành hiện thực!",
     "githubRepos": "Kho Mã Nguồn GitHub (Tự Động Đồng Bộ)",
@@ -415,38 +413,8 @@
         "name": "WIO — SaaS thiệp cưới",
         "desc": "Dự án tự thực hiện, 03/2026 – nay. Next.js 14, NestJS, PostgreSQL và WebSockets. Tùy biến mẫu thiệp, sổ lời chúc và quà VietQR, đang chuẩn bị triển khai production. NestJS WebSocket gateway cho RSVP và thông báo quà theo thời gian thực. Next.js SSR và Open Graph động để tải nhanh trên mobile và xem trước link khi chia sẻ."
       }
-    }
-  },
-  "reels": {
-    "title": "Reels Dev",
-    "subtitle": "Những khoảnh khắc ngắn về code, công nghệ và quá trình xây dựng sản phẩm.",
-    "play": "Xem",
-    "items": {
-      "nestjs": {
-        "title": "NestJS Module trong 45 giây",
-        "desc": "Cách tổ chức module, controller và service gọn gàng."
-      },
-      "react": {
-        "title": "React Hook Pattern",
-        "desc": "Tách logic UI với custom hooks dễ bảo trì."
-      },
-      "tailwind": {
-        "title": "Tailwind Responsive",
-        "desc": "Layout mobile-first nhanh mà không cần viết CSS riêng."
-      },
-      "git": {
-        "title": "Git Flow hàng ngày",
-        "desc": "Branch, commit và PR workflow cho team nhỏ."
-      },
-      "angular": {
-        "title": "Angular Component",
-        "desc": "Binding, lifecycle và RxJS cơ bản trong dự án thực tế."
-      },
-      "deploy": {
-        "title": "Deploy Full-Stack",
-        "desc": "Từ build local đến production với CI/CD cơ bản."
-      }
-    }
+    },
+    "notFound": "Không tìm thấy dự án."
   },
   "contactPage": {
     "title": "Liên Hệ Với Tôi",
@@ -473,7 +441,9 @@
       "message": "Nội Dung *",
       "messagePlaceholder": "Mô tả dự án, yêu cầu, mục tiêu của bạn hoặc bất cứ điều gì cần thảo luận...",
       "sending": "Đang Gửi...",
-      "send": "Gửi Tin Nhắn"
+      "send": "Gửi Tin Nhắn",
+      "projectSearch": "Tìm loại dự án...",
+      "projectEmpty": "Không tìm thấy kết quả"
     },
     "success": {
       "title": "Gửi Tin Nhắn Thành Công!",
@@ -499,38 +469,34 @@
       "sat": "Thứ 7",
       "sun": "Chủ Nhật",
       "off": "Nghỉ",
-      "status": "Sẵn sàng cho các cơ hội mới"
+      "status": "Sẵn sàng cho các cơ hội mới",
+      "flexible": "Linh hoạt"
     },
     "locationSection": {
       "title": "Địa Điểm",
       "desc": "Đang ở Hà Nội, Việt Nam. Sẵn sàng làm việc từ xa với các dự án phù hợp.",
       "city": "Hà Nội",
-      "country": "Việt Nam"
+      "country": "Việt Nam",
+      "remote": "Làm từ xa",
+      "worldwide": "Mọi nơi"
+    },
+    "error": {
+      "title": "Chưa gửi được tin nhắn",
+      "message": "Bạn vui lòng thử lại, hoặc gửi thẳng qua email.",
+      "openMail": "Mở ứng dụng email"
     }
   },
   "footer": {
     "rights": "Tất cả các quyền được bảo lưu.",
     "copy": "Bản quyền © 2026 Hoàng Đình Hoàn."
   },
-  "search": {
-    "title": "Tìm kiếm",
-    "subtitle": "Tìm dự án, kỹ năng, trang và nhiều hơn nữa",
-    "placeholder": "Tìm trong portfolio...",
-    "suggestions": "Gợi ý",
-    "quickLinks": "Liên kết nhanh",
-    "noResults": "Không tìm thấy kết quả",
-    "tryAnother": "Thử từ khóa khác",
-    "types": {
-      "page": "Trang",
-      "project": "Dự án",
-      "skill": "Kỹ năng",
-      "reel": "Reels",
-      "certificate": "Chứng chỉ",
-      "achievement": "Thành tựu"
-    }
-  },
-  "fullscreen": {
-    "enter": "Toàn màn hình",
-    "exit": "Thoát toàn màn hình"
+  "periods": {
+    "apetech": "05/2025 – 10/2026",
+    "university": "09/2022 – 10/2026",
+    "board": "09/2023 – 09/2026",
+    "uniStart": "09/2022",
+    "coreCourses": "2023",
+    "scholarship": "2 học kỳ",
+    "personal": "2026 – nay"
   }
 }

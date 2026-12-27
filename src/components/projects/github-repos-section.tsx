@@ -28,63 +28,63 @@ const LANGUAGE_THEMES: Record<
     glow: "from-blue-500/15 via-blue-500/5 to-transparent",
     border: "hover:border-blue-500/50 hover:shadow-blue-500/10",
     text: "text-blue-400",
-    badge: "border-blue-500/20 bg-blue-500/10 text-blue-300",
+    badge: "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:text-blue-300",
   },
   JavaScript: {
     dot: "bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.6)]",
     glow: "from-yellow-500/15 via-yellow-500/5 to-transparent",
     border: "hover:border-yellow-500/50 hover:shadow-yellow-500/10",
     text: "text-yellow-400",
-    badge: "border-yellow-500/20 bg-yellow-500/10 text-yellow-300",
+    badge: "border-yellow-500/20 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
   },
   "C#": {
     dot: "bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.6)]",
     glow: "from-purple-500/15 via-purple-500/5 to-transparent",
     border: "hover:border-purple-500/50 hover:shadow-purple-500/10",
     text: "text-purple-400",
-    badge: "border-purple-500/20 bg-purple-500/10 text-purple-300",
+    badge: "border-purple-500/20 bg-purple-500/10 text-purple-700 dark:text-purple-300",
   },
   Vue: {
     dot: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]",
     glow: "from-emerald-500/15 via-emerald-500/5 to-transparent",
     border: "hover:border-emerald-500/50 hover:shadow-emerald-500/10",
     text: "text-emerald-400",
-    badge: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
+    badge: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   },
   Python: {
     dot: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]",
     glow: "from-sky-500/15 via-sky-500/5 to-transparent",
     border: "hover:border-sky-500/50 hover:shadow-sky-500/10",
     text: "text-sky-400",
-    badge: "border-sky-500/20 bg-sky-500/10 text-sky-300",
+    badge: "border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-300",
   },
   PHP: {
     dot: "bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.6)]",
     glow: "from-indigo-500/15 via-indigo-500/5 to-transparent",
     border: "hover:border-indigo-500/50 hover:shadow-indigo-500/10",
     text: "text-indigo-400",
-    badge: "border-indigo-500/20 bg-indigo-500/10 text-indigo-300",
+    badge: "border-indigo-500/20 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
   },
   HTML: {
     dot: "bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.6)]",
     glow: "from-orange-500/15 via-orange-500/5 to-transparent",
     border: "hover:border-orange-500/50 hover:shadow-orange-500/10",
     text: "text-orange-400",
-    badge: "border-orange-500/20 bg-orange-500/10 text-orange-300",
+    badge: "border-orange-500/20 bg-orange-500/10 text-orange-700 dark:text-orange-300",
   },
   CSS: {
     dot: "bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.6)]",
     glow: "from-pink-500/15 via-pink-500/5 to-transparent",
     border: "hover:border-pink-500/50 hover:shadow-pink-500/10",
     text: "text-pink-400",
-    badge: "border-pink-500/20 bg-pink-500/10 text-pink-300",
+    badge: "border-pink-500/20 bg-pink-500/10 text-pink-700 dark:text-pink-300",
   },
   Java: {
     dot: "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]",
     glow: "from-amber-500/15 via-amber-500/5 to-transparent",
     border: "hover:border-amber-500/50 hover:shadow-amber-500/10",
     text: "text-amber-400",
-    badge: "border-amber-500/20 bg-amber-500/10 text-amber-300",
+    badge: "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300",
   },
 };
 
@@ -242,7 +242,7 @@ export function GitHubReposSection() {
               </span>
             </div>
             <div>
-              <h2 className="text-xl font-black tracking-tight text-foreground md:text-2xl flex items-center gap-2.5">
+              <h2 className="text-xl font-extrabold tracking-tight text-foreground md:text-2xl flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 {t("projectsPage.githubRepos")}
                 {!loading && (
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-accent/15 text-primary-accent border border-primary-accent/30 shadow-xs">
@@ -278,7 +278,8 @@ export function GitHubReposSection() {
           <div className="relative w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-secondary-text transition-colors peer-focus:text-primary-accent" />
             <input
-              type="text"
+              type="search"
+              aria-label={t("projectsPage.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -294,7 +295,7 @@ export function GitHubReposSection() {
                   setDisplayCount(12);
                 }}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-secondary-text hover:text-foreground hover:bg-elevated-hover transition-colors cursor-pointer"
-                title="Clear search"
+                aria-label={t("common.close")}
               >
                 <X className="size-4" />
               </button>
@@ -335,7 +336,7 @@ export function GitHubReposSection() {
                 >
                   <span className={cn("size-2.5 rounded-full", theme.dot)} />
                   {lang}{" "}
-                  <span className="opacity-60 text-[11px]">({count})</span>
+                  <span className="opacity-60 text-xs">({count})</span>
                 </button>
               );
             })}
@@ -402,7 +403,7 @@ export function GitHubReposSection() {
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3.5">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/40 shadow-inner backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-elevated shadow-inner backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
                           <FolderGit2 className={cn("size-4.5", theme.text)} />
                         </div>
                         <div className="min-w-0">
@@ -416,7 +417,7 @@ export function GitHubReposSection() {
                             {repo.name}
                           </a>
                           {repo.homepage && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                               Live Preview
                             </span>
@@ -426,13 +427,13 @@ export function GitHubReposSection() {
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         {repo.stars > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 shadow-xs">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300 shadow-xs">
                             <Star className="size-3 fill-amber-400 text-amber-400" />
                             {repo.stars}
                           </span>
                         )}
                         {repo.forks > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[11px] font-semibold text-secondary-text shadow-xs">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs font-semibold text-secondary-text shadow-xs">
                             <GitFork className="size-3" />
                             {repo.forks}
                           </span>
@@ -440,11 +441,11 @@ export function GitHubReposSection() {
                       </div>
                     </div>
 
-                    <p className="text-xs leading-relaxed text-secondary-text line-clamp-2 min-h-9 mb-4">
+                    <p className="text-sm leading-relaxed text-secondary-text line-clamp-2 min-h-9 mb-4">
                       {repo.description ? (
                         repo.description
                       ) : (
-                        <span className="italic text-secondary-text/50">
+                        <span className="italic text-secondary-text">
                           {repo.name} • GitHub open source repository
                         </span>
                       )}
@@ -455,13 +456,13 @@ export function GitHubReposSection() {
                         {repo.topics.slice(0, 3).map((topic) => (
                           <span
                             key={topic}
-                            className="rounded-md border border-white/5 bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-secondary-text/90 backdrop-blur-xs"
+                            className="rounded-md border border-white/5 bg-white/5 px-1.5 py-0.5 text-xs font-medium text-secondary-text/90 backdrop-blur-xs"
                           >
                             #{topic}
                           </span>
                         ))}
                         {repo.topics.length > 3 && (
-                          <span className="rounded-md border border-white/5 bg-white/5 px-1 py-0.5 text-[10px] font-medium text-secondary-text/60">
+                          <span className="rounded-md border border-white/5 bg-white/5 px-1 py-0.5 text-xs font-medium text-secondary-text/60">
                             +{repo.topics.length - 3}
                           </span>
                         )}
@@ -474,7 +475,7 @@ export function GitHubReposSection() {
                       {repo.language ? (
                         <span
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide shadow-2xs",
+                            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-semibold tracking-wide shadow-2xs",
                             theme.badge,
                           )}
                         >
@@ -487,12 +488,12 @@ export function GitHubReposSection() {
                           {repo.language}
                         </span>
                       ) : (
-                        <span className="text-[11px] text-secondary-text">
+                        <span className="text-xs text-secondary-text">
                           Source Code
                         </span>
                       )}
 
-                      <span className="inline-flex items-center gap-1 text-[11px] text-secondary-text/80">
+                      <span className="inline-flex items-center gap-1 text-xs text-secondary-text">
                         <Calendar className="size-3 shrink-0" />
                         {formatTimeAgo(repo.updated_at)}
                       </span>
@@ -505,7 +506,7 @@ export function GitHubReposSection() {
                             href={repo.homepage}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-linear-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500 hover:to-teal-500 border border-emerald-500/30 px-3 py-2 text-xs font-bold text-emerald-300 hover:text-white transition-all shadow-xs cursor-pointer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-linear-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500 hover:to-teal-500 border border-emerald-500/30 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:text-white transition-all shadow-xs cursor-pointer"
                             title="Open Live Preview"
                           >
                             <ExternalLink className="size-3.5" />
@@ -561,8 +562,7 @@ export function GitHubReposSection() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-elevated-border bg-elevated/80 px-8 py-3 text-xs font-bold text-foreground transition-all hover:border-primary-accent/50 hover:bg-elevated hover:shadow-lg hover:scale-105 cursor-pointer shadow-sm"
               >
                 <Sparkles className="size-4 text-primary-accent" />
-                {t("common.viewAll")} ({filteredRepos.length - displayCount}{" "}
-                more)
+                {t("common.viewAll")} ({filteredRepos.length - displayCount})
               </button>
             </div>
           )}

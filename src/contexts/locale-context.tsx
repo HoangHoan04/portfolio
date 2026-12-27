@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 import en from "@/locales/en.json";
@@ -37,28 +37,37 @@ function getNestedValue(obj: unknown, path: string): unknown {
   }, obj);
 }
 
+const LOCALE_EVENT = "localechange";
+
+function subscribeLocale(onChange: () => void) {
+  window.addEventListener(LOCALE_EVENT, onChange);
+  return () => window.removeEventListener(LOCALE_EVENT, onChange);
+}
+
+function getStoredLocale(): Locale {
+  return localStorage.getItem("locale") === "en" ? "en" : "vi";
+}
+
 function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("vi");
+  const locale = useSyncExternalStore<Locale>(
+    subscribeLocale,
+    getStoredLocale,
+    () => "vi",
+  );
 
   useEffect(() => {
-    const stored = localStorage.getItem("locale");
-    if (stored === "en" || stored === "vi") {
-      setLocaleState(stored);
-    }
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
     localStorage.setItem("locale", next);
+    window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
-  const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => {
-      const next = prev === "en" ? "vi" : "en";
-      localStorage.setItem("locale", next);
-      return next;
-    });
-  }, []);
+  const toggleLocale = useCallback(
+    () => setLocale(locale === "en" ? "vi" : "en"),
+    [locale, setLocale],
+  );
 
   const t = useCallback(
     (key: string): string => {

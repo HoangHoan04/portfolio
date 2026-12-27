@@ -3,6 +3,20 @@ import type { GitHubRepo } from "@/types";
 
 export type { GitHubRepo };
 
+type GitHubApiRepo = {
+  id: number;
+  name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  language: string | null;
+  stargazers_count?: number;
+  forks_count?: number;
+  updated_at: string;
+  topics?: string[];
+  fork?: boolean;
+};
+
 const GITHUB_USERNAME = "HoangHoan04";
 
 export async function GET() {
@@ -31,15 +45,15 @@ export async function GET() {
       );
     }
 
-    const repos = await res.json();
+    const repos: GitHubApiRepo[] = await res.json();
 
     if (!Array.isArray(repos)) {
       return NextResponse.json({ repos: [] });
     }
 
     const formattedRepos: GitHubRepo[] = repos
-      .filter((r: any) => r.name !== GITHUB_USERNAME)
-      .map((r: any) => ({
+      .filter((r) => r.name !== GITHUB_USERNAME)
+      .map((r) => ({
         id: r.id,
         name: r.name,
         description: r.description,

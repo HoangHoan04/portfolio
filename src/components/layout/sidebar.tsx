@@ -1,42 +1,14 @@
 "use client";
 
-import {
-  Compass,
-  Film,
-  FolderCode,
-  GraduationCap,
-  Heart,
-  Home,
-  Layers,
-  User,
-} from "lucide-react";
+import { FolderCode } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { isNavItemActive, navItems } from "@/constants/navigation";
 import { useTranslation } from "@/contexts/locale-context";
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  { id: "home", labelKey: "nav.home", icon: Home, href: "/" },
-  { id: "about", labelKey: "nav.about", icon: Compass, href: "/about" },
-  { id: "projects", labelKey: "nav.projects", icon: Film, href: "/projects" },
-  { id: "skills", labelKey: "nav.skills", icon: Layers, href: "/skills" },
-  {
-    id: "experience",
-    labelKey: "nav.experience",
-    icon: Heart,
-    href: "/experience",
-  },
-  {
-    id: "education",
-    labelKey: "nav.education",
-    icon: GraduationCap,
-    href: "/education",
-  },
-  { id: "contact", labelKey: "nav.contact", icon: User, href: "/contact" },
-];
 
 function Sidebar() {
   const pathname = usePathname();
@@ -60,9 +32,7 @@ function Sidebar() {
 
       <nav className="flex flex-1 flex-col items-center gap-2 w-full px-2">
         {navItems.map((item) => {
-          const isActive =
-            (item.href === "/" && pathname === "/") ||
-            (item.href !== "/" && pathname.startsWith(item.href));
+          const isActive = isNavItemActive(item.href, pathname);
           const label = t(item.labelKey);
 
           return (
@@ -79,6 +49,7 @@ function Sidebar() {
                     : "text-sidebar-text hover:bg-sidebar-hover-bg hover:text-sidebar-hover-text hover:scale-105 active:scale-95",
                 )}
                 aria-label={label}
+                aria-current={isActive ? "page" : undefined}
               >
                 <item.icon
                   className="size-5 shrink-0"
