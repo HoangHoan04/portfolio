@@ -2,81 +2,58 @@
 
 import { useEffect, useState } from "react";
 
+import { PostModal } from "@/components/modal/post-modal";
 import { PostGrid } from "@/components/posts/post-grids";
-import { ContentTabs } from "@/components/profile/content-tabs";
+import {
+  ContentTabs,
+  type ContentTab,
+} from "@/components/profile/content-tabs";
 import { Highlights } from "@/components/profile/highlight";
 import { HomeAchievementsGrid } from "@/components/profile/home-achievements-grid";
 import { HomeCertificatesGrid } from "@/components/profile/home-certificates-grid";
-import { HomeReelsGrid } from "@/components/profile/home-reels-grid";
+import { HomeSkillsGrid } from "@/components/profile/home-skills-grid";
 import { ProfileHeader } from "@/components/profile/profile-header";
-import { StartScreen } from "@/components/start-screen";
-
-import { ContentTab } from "@/constants/enum";
-
-import { PostModal } from "@/components/modal/post-modal";
-
-const isProd = process.env.NODE_ENV === "production";
-const basePath = isProd ? "/portfolio" : "";
+import { getAssetPath } from "@/lib/utils";
 
 export default function ProfilePage() {
-  const [activeTab, setActiveTab] = useState<ContentTab>(ContentTab.PRODUCTS);
-  const [started, setStarted] = useState(true);
+  const [activeTab, setActiveTab] = useState<ContentTab>("projects");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null,
   );
 
-  useEffect(() => {
-    const hasSeenWelcome = sessionStorage.getItem("portfolio_has_welcomed");
-    if (!hasSeenWelcome) {
-      setStarted(false);
-    }
-  }, []);
-
-  const handleStartComplete = () => {
-    sessionStorage.setItem("portfolio_has_welcomed", "true");
-    setStarted(true);
-  };
-
+  // Back and Forward close and reopen the project, whose address is /post/<id>.
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === `${basePath}/` || path === "/") {
-        setSelectedProjectId(null);
-      }
+      const match = window.location.pathname.match(/\/post\/([^/]+)/);
+      setSelectedProjectId(match?.[1] ?? null);
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const handleSelectProject = (id: string) => {
+  const openProject = (id: string) => {
     setSelectedProjectId(id);
-    window.history.pushState(null, "", `${basePath}/post/${id}`);
+    window.history.pushState(null, "", getAssetPath(`/post/${id}`));
   };
 
-  const handleCloseModal = () => {
+  const closeProject = () => {
     setSelectedProjectId(null);
-    window.history.pushState(null, "", `${basePath}/`);
+    window.history.pushState(null, "", getAssetPath("/"));
   };
 
   return (
-    <div>
-      <div className="flex flex-col">
-        <ProfileHeader />
-        <Highlights />
-        <ContentTabs activeTab={activeTab} onTabChange={setActiveTab} />
-        {activeTab === ContentTab.PRODUCTS && (
-          <PostGrid onSelectProject={handleSelectProject} />
-        )}
-        {activeTab === ContentTab.SKILLS && <HomeReelsGrid />}
-        {activeTab === ContentTab.CERTIFICATES && <HomeCertificatesGrid />}
-        {activeTab === ContentTab.ACHIEVEMENTS && <HomeAchievementsGrid />}
-      </div>
+    <>
+      <ProfileHeader />
+      <Highlights />
+      <ContentTabs activeTab={activeTab} onTabChange={setActiveTab} />
+      {activeTab === "projects" && <PostGrid onSelectProject={openProject} />}
+      {activeTab === "skills" && <HomeSkillsGrid />}
+      {activeTab === "education" && <HomeCertificatesGrid />}
+      {activeTab === "achievements" && <HomeAchievementsGrid />}
 
       {selectedProjectId && (
-        <PostModal id={selectedProjectId} onClose={handleCloseModal} />
+        <PostModal id={selectedProjectId} onClose={closeProject} />
       )}
-
-      {!started && <StartScreen onComplete={handleStartComplete} />}
-    </div>
+    </>
   );
 }

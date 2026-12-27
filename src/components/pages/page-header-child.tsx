@@ -1,21 +1,21 @@
-"use client";
-
-interface HeaderPageProps {
+type HeaderPageProps = {
   text: string;
-}
+  subtitle?: string;
+};
 
-export default function HeaderPageChild({ text }: HeaderPageProps) {
+export default function HeaderPageChild({ text, subtitle }: HeaderPageProps) {
   return (
-    <div className="relative mb-10 overflow-hidden">
-      <div className="pointer-events-none absolute -right-24 -top-32 -z-10 size-72 rounded-full bg-primary-accent/20 blur-[100px] md:size-96" />
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] bg-[radial-gradient(var(--primary-accent)_1px,transparent_1px)] bg-size-[22px_22px] mask-[linear-gradient(to_bottom,black,transparent)]" />
-      <h1 className="text-3xl font-extrabold tracking-tight">
-        <span className="bg-linear-to-r from-yellow-400 via-red-500 to-purple-600 bg-clip-text text-transparent">
-          {text}
-        </span>
-        <span className="ml-1.5 inline-block h-8 w-1.5 animate-pulse bg-primary-accent align-middle" />
+    <header className="relative mb-10">
+      <div className="pointer-events-none absolute -top-8 right-0 -z-10 h-28 w-2/3 bg-[radial-gradient(var(--primary-accent)_1px,transparent_1px)] bg-size-[22px_22px] opacity-30 mask-[radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+      <h1 className="text-[26px] font-extrabold leading-snug tracking-tight md:text-3xl">
+        <span className="bg-brand bg-clip-text text-transparent">{text}</span>
       </h1>
-      <div className="mt-4 h-px w-full bg-linear-to-r from-yellow-400 via-red-500 to-purple-600" />
-    </div>
+      <div className="mt-4 h-px w-full bg-brand" />
+      {subtitle && (
+        <p className="mt-4 text-sm leading-relaxed text-secondary-text md:text-base">
+          {subtitle}
+        </p>
+      )}
+    </header>
   );
 }

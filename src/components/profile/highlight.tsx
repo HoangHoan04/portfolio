@@ -5,7 +5,7 @@ import { highlights } from "@/constants/highlight";
 
 function Highlights() {
   return (
-    <div className="flex w-full items-start gap-4 overflow-x-auto px-4 py-4 md:gap-5 md:px-1 [&::-webkit-scrollbar]:hidden">
+    <div className="flex w-full items-start gap-4 overflow-x-auto px-4 py-4 md:gap-5 md:px-1 md:pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mask-[linear-gradient(to_right,black_calc(100%-3rem),transparent)]">
       {highlights.map((h) => (
         <div
           key={h.id}
@@ -24,7 +24,7 @@ function Highlights() {
               </div>
             </div>
           </div>
-          <span className="line-clamp-2 w-full text-center text-[11px] font-semibold leading-tight text-foreground md:text-xs">
+          <span className="line-clamp-2 w-full text-center text-xs font-semibold leading-tight text-foreground md:text-xs">
             {h.label}
           </span>
         </div>

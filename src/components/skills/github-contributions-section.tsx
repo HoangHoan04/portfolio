@@ -44,6 +44,9 @@ export function GitHubContributionsSection({
     };
   }, [onTotalChange]);
 
+  // The static export has no API route, so there the graph has nothing to show.
+  if (!loading && !data?.weeks.length) return null;
+
   return (
     <SectionCard className="mb-14 border border-elevated-border bg-elevated/40 p-0 overflow-hidden">
       <div className="border-b border-elevated-border px-5 py-4 md:px-6">

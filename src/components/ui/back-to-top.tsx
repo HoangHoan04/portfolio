@@ -18,9 +18,9 @@ export function BackToTop() {
 
   return (
     <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0 })}
       className={cn(
-        "fixed bottom-6 right-6 z-30 flex size-10 items-center justify-center rounded-full bg-elevated text-foreground shadow-lg transition-all duration-300 hover:bg-elevated-hover",
+        "fixed bottom-20 right-4 z-30 flex size-11 md:bottom-6 md:right-6 items-center justify-center rounded-full bg-elevated text-foreground shadow-lg transition-all duration-300 hover:bg-elevated-hover",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0",

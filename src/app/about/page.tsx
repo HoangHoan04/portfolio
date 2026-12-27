@@ -26,45 +26,44 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const hobbyIcons = [Code, GitCommit, CircleDot, Volleyball, Music];
 
-function useTypewriter(lines: string[], speed = 14, lineDelay = 260) {
-  const [renderedLines, setRenderedLines] = useState<string[]>([]);
-  const [currentText, setCurrentText] = useState("");
-  const [done, setDone] = useState(false);
-  const linesKey = lines.join("|");
+/** Number of characters typed so far. Everything at once when reduced motion is on. */
+function useTypedLength(total: number) {
+  const reduceMotion = useReducedMotion();
+  const [typed, setTyped] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
-    setRenderedLines([]);
-    setCurrentText("");
-    setDone(false);
+    if (reduceMotion) return;
+    const timer = setInterval(() => {
+      setTyped((n) => {
+        if (n >= total) clearInterval(timer);
+        return Math.min(n + 4, total);
+      });
+    }, 16);
+    return () => clearInterval(timer);
+  }, [total, reduceMotion]);
 
-    async function run() {
-      const items = linesKey.split("|");
-      for (let li = 0; li < items.length; li++) {
-        const line = items[li];
-        for (let ci = 1; ci <= line.length; ci++) {
-          if (cancelled) return;
-          setCurrentText(line.slice(0, ci));
-          await new Promise((r) => setTimeout(r, speed));
-        }
-        if (cancelled) return;
-        setRenderedLines((prev) => [...prev, line]);
-        setCurrentText("");
-        await new Promise((r) => setTimeout(r, lineDelay));
-      }
-      if (!cancelled) setDone(true);
-    }
+  return reduceMotion ? total : typed;
+}
 
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [linesKey, speed, lineDelay]);
+/** Types the lines out. The untyped part stays in the page, only hidden, so nothing shifts. */
+function TypedLines({ lines }: { lines: string[] }) {
+  const typed = useTypedLength(lines.join("").length);
 
-  return { renderedLines, currentText, done };
+  return lines.map((line, i) => {
+    const start = lines.slice(0, i).join("").length;
+    const shown = Math.max(0, Math.min(line.length, typed - start));
+    return (
+      <p key={line} className="mb-4 last:mb-0">
+        <span className="mr-2 text-primary-accent">$</span>
+        {line.slice(0, shown)}
+        <span className="opacity-0">{line.slice(shown)}</span>
+      </p>
+    );
+  });
 }
 
 function useTilt(maxDeg = 8) {
@@ -103,12 +102,11 @@ function useTilt(maxDeg = 8) {
 }
 
 export default function AboutPage() {
-  const { t, tList } = useTranslation();
+  const { t, tList, locale } = useTranslation();
   const age = calculateAge(2004, 4, 1);
 
-  const intro = tList("about.intro") as string[];
-  const { renderedLines, currentText, done } = useTypewriter(intro);
-  const tilt = useTilt(8);
+  const intro = tList("about.intro");
+  const { ref: tiltRef, glare, ...tilt } = useTilt(8);
 
   const hobbies = [
     t("about.hobbies.list.digital"),
@@ -120,13 +118,13 @@ export default function AboutPage() {
 
   const journey = [
     {
-      year: "May 2025 – Oct. 2026",
+      year: t("periods.apetech"),
       title: t("about.journey.official.title"),
       company: t("about.journey.official.company"),
       description: t("about.journey.official.desc"),
     },
     {
-      year: "Sep. 2022 – Oct. 2026",
+      year: t("periods.university"),
       title: t("about.journey.university.title"),
       company: t("about.journey.university.company"),
       description: t("about.journey.university.desc"),
@@ -178,7 +176,7 @@ export default function AboutPage() {
 
       <div className="mb-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
         <div
-          ref={tilt.ref}
+          ref={tiltRef}
           onMouseMove={tilt.onMouseMove}
           onMouseLeave={tilt.onMouseLeave}
           style={tilt.style}
@@ -188,7 +186,7 @@ export default function AboutPage() {
             <div className="relative size-full min-h-[380px] lg:min-h-full bg-[#1a1a1a]">
               <Image
                 src={profile.avatar}
-                alt={profile.fullName}
+                alt={t("about.personalInfo.fullNameValue")}
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -197,8 +195,8 @@ export default function AboutPage() {
               <div
                 className="pointer-events-none absolute inset-0 transition-opacity duration-150"
                 style={{
-                  opacity: tilt.glare.o,
-                  background: `radial-gradient(circle at ${tilt.glare.x}% ${tilt.glare.y}%, rgba(255,255,255,0.85), transparent 45%)`,
+                  opacity: glare.o,
+                  background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.85), transparent 45%)`,
                 }}
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent" />
@@ -209,16 +207,16 @@ export default function AboutPage() {
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
                 </span>
                 <span className="text-xs font-semibold text-emerald-400">
-                  Open to work
+                  {t("about.openToWork")}
                 </span>
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="text-sm font-semibold text-primary-accent">
+                <p className="text-sm font-semibold text-white/85">
                   {profile.jobTitle}
                 </p>
-                <h2 className="text-2xl font-black text-white">
-                  {profile.fullName}
+                <h2 className="text-2xl font-extrabold text-white">
+                  {t("about.personalInfo.fullNameValue")}
                 </h2>
               </div>
             </div>
@@ -236,41 +234,15 @@ export default function AboutPage() {
                 whoami.sh
               </span>
             </div>
-            <div className="relative flex-1 p-6 font-mono text-sm leading-relaxed text-secondary-text">
-              <div
-                className="invisible select-none pointer-events-none"
-                aria-hidden="true"
-              >
-                {intro.map((line, i) => (
-                  <p key={i} className="mb-4">
-                    <span className="mr-2 text-primary-accent">$</span>
-                    {line}
-                  </p>
-                ))}
-              </div>
-
-              <div className="absolute inset-0 p-6 overflow-y-auto">
-                {renderedLines.map((line, i) => (
-                  <p key={i} className="mb-4">
-                    <span className="mr-2 text-primary-accent">$</span>
-                    {line}
-                  </p>
-                ))}
-                {!done && (
-                  <p className="mb-4">
-                    <span className="mr-2 text-primary-accent">$</span>
-                    {currentText}
-                    <span className="ml-0.5 inline-block h-4 w-2 animate-pulse bg-primary-accent align-middle" />
-                  </p>
-                )}
-              </div>
+            <div className="flex-1 p-6 font-mono text-sm leading-relaxed text-secondary-text">
+              <TypedLines key={locale} lines={intro} />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
             <Button
               asChild
-              className="h-12 rounded-xl border-0 bg-linear-to-r from-yellow-400 via-red-500 to-purple-600 text-white font-bold hover:opacity-95 hover:scale-[1.02] transition-all shadow-md cursor-pointer"
+              className="h-12 rounded-xl border-0 bg-brand text-white font-bold hover:opacity-95 transition-all shadow-md cursor-pointer"
             >
               <a
                 href={getAssetPath("/files/CV___Hoang_Hoan.pdf")}
@@ -284,7 +256,7 @@ export default function AboutPage() {
             <Button
               asChild
               variant="outline"
-              className="h-12 rounded-xl border-elevated-border bg-elevated/80 text-foreground font-bold hover:bg-elevated hover:border-primary-accent/50 hover:scale-[1.02] transition-all shadow-xs cursor-pointer"
+              className="h-12 rounded-xl border-elevated-border bg-elevated/80 text-foreground font-bold hover:bg-elevated hover:border-primary-accent/50 transition-all shadow-xs cursor-pointer"
             >
               <Link
                 href="/contact"
@@ -300,11 +272,11 @@ export default function AboutPage() {
 
       <div className="mb-12 flex flex-col gap-6">
         <SectionCard delay={0.05}>
-          <h3 className="mb-5 flex items-center gap-2 text-xl font-bold">
+          <h2 className="mb-5 flex items-center gap-2 text-xl font-bold">
             <Info className="size-5 text-primary-accent" />
             {t("about.personalInfo.title")}
-          </h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          </h2>
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {personalRows.map((row) => {
               const Icon = row.icon;
               return (
@@ -324,14 +296,14 @@ export default function AboutPage() {
                 </div>
               );
             })}
-          </div>
+          </dl>
         </SectionCard>
 
         <SectionCard delay={0.1}>
-          <h3 className="mb-6 flex items-center gap-2 text-xl font-bold">
+          <h2 className="mb-6 flex items-center gap-2 text-xl font-bold">
             <Heart className="size-5 text-primary-accent" />
             {t("about.hobbies.title")}
-          </h3>
+          </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
             {hobbies.map((hobby, index) => {
               const Icon = hobbyIcons[index] ?? Code;

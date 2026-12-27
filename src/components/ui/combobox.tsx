@@ -36,7 +36,6 @@ export function Combobox({
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const selectedOption = options.find((opt) => opt.value === value);
 
@@ -57,23 +56,19 @@ export function Combobox({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setSearch("");
-    }
-  }, [open]);
-
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
       <button
         type="button"
         disabled={disabled}
-        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        onClick={() => {
+          setSearch("");
+          setOpen(!open);
+        }}
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-elevated-border bg-elevated/40 px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-elevated-border/80 focus:outline-none focus:ring-2 focus:ring-blue-500/40",
-          open && "border-blue-500/50 ring-2 ring-blue-500/20",
+          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-elevated-border bg-elevated/40 px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-elevated-border/80 focus:outline-none focus:ring-2 focus:ring-primary-accent/30",
+          open && "border-primary-accent/40 ring-2 ring-primary-accent/30",
           disabled && "cursor-not-allowed opacity-50",
         )}
       >
@@ -106,7 +101,7 @@ export function Combobox({
             <div className="relative mb-1 flex items-center border-b border-elevated-border/60 pb-1.5 px-2">
               <MagnifyingGlass className="size-4 shrink-0 text-secondary-text mr-2" />
               <input
-                ref={inputRef}
+                autoFocus
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

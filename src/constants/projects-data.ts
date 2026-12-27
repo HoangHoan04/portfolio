@@ -1,12 +1,19 @@
+import {
+  LayoutDashboard,
+  MailOpen,
+  Store,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
 export type PortfolioProject = {
   id: string;
   titleKey: string;
   descKey: string;
   technologies: string[];
-  category: "fullstack" | "frontend" | "backend";
   github: { labelKey: string; url: string }[];
   demo: string | null;
-  featured: boolean;
   gradient: string;
 };
 
@@ -16,10 +23,8 @@ export const portfolioProjects: PortfolioProject[] = [
     titleKey: "projectsPage.list.americano.name",
     descKey: "projectsPage.list.americano.desc",
     technologies: ["React", "NestJS", "PostgreSQL"],
-    category: "fullstack",
     github: [],
     demo: null,
-    featured: true,
     gradient: "from-amber-500 via-orange-600 to-red-600",
   },
   {
@@ -27,10 +32,8 @@ export const portfolioProjects: PortfolioProject[] = [
     titleKey: "projectsPage.list.djoy.name",
     descKey: "projectsPage.list.djoy.desc",
     technologies: ["React", "NestJS", "PostgreSQL"],
-    category: "fullstack",
     github: [],
     demo: null,
-    featured: true,
     gradient: "from-emerald-500 to-teal-600",
   },
   {
@@ -38,10 +41,8 @@ export const portfolioProjects: PortfolioProject[] = [
     titleKey: "projectsPage.list.pms.name",
     descKey: "projectsPage.list.pms.desc",
     technologies: ["React", "Angular", "NestJS", "PostgreSQL"],
-    category: "fullstack",
     github: [],
     demo: null,
-    featured: true,
     gradient: "from-cyan-500 to-blue-600",
   },
   {
@@ -54,7 +55,6 @@ export const portfolioProjects: PortfolioProject[] = [
       "React Native",
       "PostgreSQL",
     ],
-    category: "fullstack",
     github: [
       {
         labelKey: "common.api",
@@ -70,7 +70,6 @@ export const portfolioProjects: PortfolioProject[] = [
       },
     ],
     demo: null,
-    featured: true,
     gradient: "from-sky-400 to-indigo-600",
   },
   {
@@ -78,7 +77,6 @@ export const portfolioProjects: PortfolioProject[] = [
     titleKey: "projectsPage.list.wedding.name",
     descKey: "projectsPage.list.wedding.desc",
     technologies: ["Next.js", "NestJS", "PostgreSQL", "TypeScript"],
-    category: "fullstack",
     github: [
       {
         labelKey: "common.api",
@@ -94,14 +92,15 @@ export const portfolioProjects: PortfolioProject[] = [
       },
     ],
     demo: null,
-    featured: true,
     gradient: "from-violet-500 to-purple-600",
   },
 ];
 
-export const projectCategories = [
-  { id: "all", labelKey: "projectsPage.categories.all" },
-  { id: "fullstack", labelKey: "projectsPage.categories.fullstack" },
-  { id: "frontend", labelKey: "projectsPage.categories.frontend" },
-  { id: "backend", labelKey: "projectsPage.categories.backend" },
-] as const;
+/** What each product is about, by project id. */
+export const projectIcons: Record<string, LucideIcon> = {
+  americano: Store,
+  djoy: Trophy,
+  pms: LayoutDashboard,
+  smarthrm: Users,
+  wio: MailOpen,
+};
